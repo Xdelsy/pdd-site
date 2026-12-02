@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПДД для автошкол</title>
+<meta name="description" content="Тренажёр билетов ПДД ПМР в Telegram для автошкол: ученики занимаются каждый день, преподаватель видит прогресс группы, директор видит всю школу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&family=Inter:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* VOICE  уверенный и простой, как дорожный знак: крупно, коротко, без украшений
+   IDEA   страница — это светофор: красный (что мешает), жёлтый (как работает), зелёный (поехали)
+   PICTURE телефон с настоящим вопросом из бота и пояснением по пункту ПДД рядом с буквами П Д Д
+   COLOUR белый, чёрный, красный #e22b25, жёлтый #ffc400, зелёный #1fa64f, как на логотипе
+   TYPE   Arial Black / Inter Tight 900 для заголовков, Inter для текста
+   LAYOUT первый экран: буквы-светофор, заголовок и телефон; дальше три цветные полосы во всю ширину */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#555,#b4b4b4);--line:light-dark(#e6e6e6,#2c2c2c);--card:light-dark(#fff,#1c1c1c);--red:#e22b25;--redbg:light-dark(#d42a25,#8f1714);--yel:#ffc400;--yelbg:light-dark(#ffc400,#2a2205);--yelink:light-dark(#111,#ffe9a3);--grn:#1fa64f;--grnbg:light-dark(#18924a,#0b3a1d);--phone:#17181a;--chat:#232527}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Arial Black","Inter Tight",Arial,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,60px)}
+h2{font-size:clamp(30px,4vw,48px);margin-bottom:20px}
+h3{font-size:22px;line-height:1.15;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:36em}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.mark{display:flex;gap:2px;font:900 20px/1 "Arial Black","Inter Tight",sans-serif;text-decoration:none}
+.mark b:nth-child(1){color:var(--red)}.mark b:nth-child(2){color:var(--yel)}.mark b:nth-child(3){color:var(--grn)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;padding:8px 0}
+nav .links a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 17px/1 "Inter Tight",Inter,sans-serif;text-decoration:none;border:2px solid currentColor}
+.btn.go{background:var(--grn);border-color:var(--grn);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.light{display:grid;gap:clamp(6px,1.2vw,14px);font:900 clamp(64px,9vw,128px)/.9 "Arial Black","Inter Tight",sans-serif;text-align:center}
+.light span{animation:on 3.6s ease-in-out 1 both}
+.light span:nth-child(1){color:var(--red)}
+.light span:nth-child(2){color:var(--yel);animation-delay:.25s}
+.light span:nth-child(3){color:var(--grn);animation-delay:.5s}
+@keyframes on{0%{opacity:.15}20%,100%{opacity:1}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--mute);font-size:15px}
+.facts b{display:block;color:var(--ink);font:900 26px/1.1 "Arial Black","Inter Tight",sans-serif}
+.phone{justify-self:center;width:min(100%,360px);background:var(--phone);border-radius:42px;padding:12px;box-shadow:0 24px 50px -24px #0007}
+.screen{background:var(--chat);border-radius:32px;padding:18px 14px 16px;color:#eee;font-size:14.5px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:10px;padding:0 4px 14px;border-bottom:1px solid #ffffff14;margin-bottom:14px}
+.ava{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font:900 9px/1 "Arial Black",sans-serif;text-align:center}
+.ava i{display:block;font-style:normal}.ava i:nth-child(1){color:var(--red)}.ava i:nth-child(2){color:var(--yel)}.ava i:nth-child(3){color:var(--grn)}
+.bar small{display:block;color:#9aa0a6;font-size:12.5px}
+.msg{background:#2f3236;border-radius:16px 16px 16px 4px;padding:12px 14px}
+.msg .top{color:#9aa0a6;font-size:12.5px;margin-bottom:6px}
+.msg .q{font-weight:600;margin-bottom:8px}
+.msg .a{margin:2px 0}
+.msg .ok{color:#7ee2a0;font-weight:600}
+.msg .rule{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1a;color:#d6d6d6}
+.msg .rule i{color:#bdbdbd}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.keys span,.read{background:#3a3e43;border-radius:10px;text-align:center;padding:9px 0;font-weight:600}
+.read{margin-top:6px}
+.note{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
+.red{background:var(--redbg);color:#fff}
+.yel{background:var(--yelbg);color:var(--yelink)}
+.grn{background:var(--grnbg);color:#fff}
+.sig{display:flex;align-items:center;gap:14px;margin-bottom:18px;font:700 17px/1.2 "Inter Tight",Inter,sans-serif}
+.lamp{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset 0 -4px 0 #0002,0 0 0 5px #0000002e}
+.red .lamp{background:#ff5a4e}.yel .lamp{background:#ffdd55;box-shadow:inset 0 -4px 0 #0002,0 0 0 5px #00000024}.grn .lamp{background:#52e083}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 40px;margin-top:8px}
+.pains h3{font-size:21px}
+.pains p{opacity:.92}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(32px,4vw,56px);margin-top:clamp(32px,4vw,56px);border-top:2px solid color-mix(in srgb,currentColor 18%,transparent)}
+.role:first-of-type{border-top:0;margin-top:0;padding-top:8px}
+.who{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.who .big{font-size:clamp(28px,3.4vw,40px)}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.feat li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px}
+.feat li::before{content:"";width:14px;height:14px;border-radius:50%;background:currentColor;margin-top:6px;opacity:.85}
+.feat b{display:block;font-size:17px}
+.why{display:block;margin-top:2px;opacity:.85}
+.why::before{content:"Школе: ";font-weight:700}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 18px 40px -28px #0008}
+.panel h4{margin:0 0 4px;font:900 20px/1.2 "Arial Black","Inter Tight",sans-serif}
+.panel .sub{color:var(--mute);font-size:14px;margin-bottom:14px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.meter{grid-column:1/-1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:8px}
+.num{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tickets{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:6px 0 12px}
+.tickets span{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.t0{background:var(--line);color:var(--mute)!important}.t1{background:var(--grn)}.t2{background:var(--yel);color:#111!important}.t3{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;counter-reset:s;margin:8px 0 48px}
+.steps div{counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--grnbg);font:900 20px/1 "Arial Black",sans-serif;margin-bottom:12px}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.faq h3{font-size:19px}
+.final{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:56px;padding-top:40px;border-top:2px solid #ffffff33}
+.final .btn{background:#fff;color:#111;border-color:#fff}
+.final .btn.ghost{background:transparent;color:#fff}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:900px){nav .links{display:none}nav .wrap>.btn{margin-left:auto}.hero{grid-template-columns:auto minmax(0,1fr)}.phone{grid-column:1/-1}.role{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.light{display:none}nav .links{display:none}.hero .cta .btn{flex:1 1 100%}.phone{border-radius:34px}.screen{border-radius:26px}}
+@media(prefers-reduced-motion:reduce){.light span{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#top" aria-label="ПДД, в начало"><b>П</b><b>Д</b><b>Д</b></a>
+  <div class="links"><a href="#student">Ученику</a><a href="#teacher">Преподавателю</a><a href="#director">Директору</a><a href="#start">Подключить</a></div>
+  <a class="btn go js-contact" href="https://t.me/saysay9" style="min-height:44px;padding:0 18px;font-size:15px">Подключить школу</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div class="light" aria-hidden="true"><span>П</span><span>Д</span><span>Д</span></div>
+  <div>
+    <h1>Ученики решают билеты каждый день. Вы видите, кто готов к экзамену.</h1>
+    <p class="lead" style="margin-top:20px">Тренажёр экзаменационных билетов ПДД ПМР в Telegram для автошколы. Ученик занимается с телефона в любую свободную минуту, преподаватель видит прогресс своей группы, директор видит всю школу. Ничего не нужно устанавливать.</p>
+    <div class="cta"><a class="btn go js-contact" href="https://t.me/saysay9">Подключить автошколу</a><a class="btn" href="https://t.me/g1bdd_bot">Открыть бота</a></div>
+    <div class="facts"><span><b>800</b>вопросов, 40 билетов</span><span><b>652</b>ответа с пунктом ПДД</span><span><b>17</b>тем экзамена</span></div>
+  </div>
+  <div class="phone" role="img" aria-label="Вопрос в боте с ответом и пояснением по пункту ПДД">
+    <div class="screen">
+      <div class="bar"><div class="ava"><i>П</i><i>Д</i><i>Д</i></div><div><b>ПДД</b><small>бот</small></div></div>
+      <div class="msg">
+        <div class="top">Билет 12 · вопрос 16</div>
+        <div class="q">Разрешается ли учебная езда на автомагистрали?</div>
+        <div class="a">1. Разрешается.</div>
+        <div class="a">2. Разрешается только по крайней правой полосе.</div>
+        <div class="a ok">✓ 3. Запрещается.</div>
+        <div class="ok" style="margin-top:8px">Верно!</div>
+        <div class="rule">ПДД ПМР, п. 16.1 «е»:<br><i>На автомагистралях запрещается: учебная езда.</i></div>
+      </div>
+      <div class="read">Читать пункт</div>
+      <div class="keys"><span>1</span><span>2</span><span>3</span></div>
+    </div>
+    <div class="note" style="color:#9aa0a6">Настоящий вопрос и пояснение из бота</div>
+  </div>
+</div></header>
+
+<section class="band red"><div class="wrap">
+  <div class="sig"><span class="lamp"></span>Красный: что мешает сегодня</div>
+  <h2>Ученик открывает билеты за день до экзамена. Преподаватель узнаёт об этом на экзамене.</h2>
+  <div class="pains">
+    <div><h3>Между занятиями никто не занимается</h3><p>Сборник билетов лежит дома, программа есть только на компьютере в классе. Ученики приходят на экзамен с теми знаниями, что успели получить на уроках.</p></div>
+    <div><h3>Не видно, кто отстаёт</h3><p>Чтобы понять, готов ли ученик, его нужно опросить. На группу из двадцати человек уходят уроки, которые могли бы пойти на разбор сложных тем.</p></div>
+    <div><h3>«Почему так?» без ответа</h3><p>Ученик заучивает номер правильного варианта, но не понимает, на каком пункте правил он держится. На похожем вопросе с другой картинкой он ошибается снова.</p></div>
+    <div><h3>Директор не видит работу групп</h3><p>Какие группы занимаются, а какие нет, становится ясно только по результатам экзамена, когда исправлять уже поздно.</p></div>
+  </div>
+</div></section>
+
+<section class="band yel" id="how"><div class="wrap">
+  <div class="sig"><span class="lamp"></span>Жёлтый: как это работает</div>
+  <h2>Один бот в Telegram, три кабинета: для ученика, преподавателя и директора.</h2>
+
+  <div class="role" id="student">
+    <div>
+      <div class="who"><span class="big">Ученику</span></div>
+      <ul class="feat">
+        <li><div><b>40 билетов по 20 вопросов</b>После каждого ответа видно, верно ли, и какой вариант правильный. В сетке билетов отмечено, какие пройдены без ошибок.<span class="why">ученик видит свой прогресс и сам хочет закрыть все 40 билетов.</span></div></li>
+        <li><div><b>Экзамен на время</b>20 вопросов, 20 минут, допускается не больше 2 ошибок. Ответы без подсказок, в конце разбор ошибок.<span class="why">к экзамену в ГАИ ученик приходит, уже привыкнув к его условиям и времени.</span></div></li>
+        <li><div><b>Пояснение пунктом ПДД</b>Под ответом пункт Правил дорожного движения ПМР, который его объясняет, кнопка открывает полный текст. Есть у 652 вопросов из 800.<span class="why">ученик понимает правило, а не номер варианта. На уроке меньше «а почему?».</span></div></li>
+        <li><div><b>Работа над ошибками и повторение</b>Вопросы с ошибками собираются в отдельный список и возвращаются через 1, 3 и 7 дней, пока ученик не ответит верно.<span class="why">слабые места закрываются сами, без отдельных занятий.</span></div></li>
+        <li><div><b>План к дате экзамена и готовность</b>Ученик указывает дату, бот делит вопросы по дням и показывает уровень готовности и слабые темы из 17.<span class="why">подготовка идёт равномерно, а не в последнюю ночь.</span></div></li>
+        <li><div><b>Марафон, темы, теория, напоминания</b>Все 800 вопросов подряд, тренировка по одной теме, официальный текст ПДД ПМР по разделам. Напоминание днём, если ученик давно не занимался или пропустил день по плану.<span class="why">ученик возвращается к занятиям, даже когда урока нет.</span></div></li>
+      </ul>
+    </div>
+    <div class="panel" aria-label="Пример: результаты ученика по билетам">
+      <h4>Прогресс по билетам</h4>
+      <div class="sub">Так преподаватель видит одного ученика</div>
+      <div class="tickets" id="tix"></div>
+      <div class="legend"><span><i class="t1"></i>без ошибок</span><span><i class="t2"></i>1–2 ошибки</span><span><i class="t3"></i>больше 2</span><span><i class="t0"></i>не решал</span></div>
+      <div class="rows" style="margin-top:16px">
+        <div class="row">Экзамены сданы<span class="num">4 из 5</span></div>
+        <div class="row">Ответов верно<span class="num">86%</span></div>
+        <div class="row">Проблемные темы<span class="num">Обгон, Перекрёстки</span></div>
+        <div class="row">Последнее занятие<span class="num">сегодня, 19:40</span></div>
+      </div>
+      <div class="note">Пример, цифры условные</div>
+    </div>
+  </div>
+
+  <div class="role" id="teacher">
+    <div>
+      <div class="who"><span class="big">Преподавателю</span></div>
+      <ul class="feat">
+        <li><div><b>Группы по ссылке</b>Преподаватель создаёт группу и отправляет ученикам ссылку в общий чат. Ученик нажимает «Вступить» и сразу появляется в списке.<span class="why">группа собрана за минуту, без таблиц и списков.</span></div></li>
+        <li><div><b>Прогресс каждого ученика</b>Сколько билетов пройдено и с каким числом ошибок, экзамены, неисправленные ошибки, проблемные темы и когда занимался последний раз.<span class="why">не нужно опрашивать всю группу, чтобы понять, кто готов.</span></div></li>
+        <li><div><b>Задания со сроком</b>Выдать группе билеты, например 1–5 до пятницы. Ученики получают уведомление и одно напоминание, преподаватель видит, кто сделал.<span class="why">домашняя работа выполняется и проверяется сама.</span></div></li>
+        <li><div><b>Разбор группы</b>Вопросы и темы, в которых ошибается большинство группы.<span class="why">урок строится по реальным ошибкам учеников, а не по программе наугад.</span></div></li>
+        <li><div><b>Порядок в группе</b>Удалить ученика, сменить ссылку, если она ушла не туда, вести до 30 групп.<span class="why">в группе только свои ученики.</span></div></li>
+      </ul>
+    </div>
+    <div class="panel" aria-label="Пример: разбор группы">
+      <h4>Разбор группы</h4>
+      <div class="sub">Где ошибается большинство</div>
+      <div class="rows" id="topics"></div>
+      <div class="note">Пример, цифры условные</div>
+    </div>
+  </div>
+
+  <div class="role" id="director">
+    <div>
+      <div class="who"><span class="big">Директору</span></div>
+      <ul class="feat">
+        <li><div><b>Свои преподаватели</b>Директор отправляет каждому преподавателю одноразовую ссылку-приглашение. Ушёл преподаватель — доступ отзывается одной кнопкой.<span class="why">школа сама решает, кто работает в её кабинете.</span></div></li>
+        <li><div><b>Сводка по школе</b>Сколько учеников в группах, сколько занимались за последнюю неделю, сколько уже сдали экзамен в боте. По каждому преподавателю и каждой группе.<span class="why">видно, какие группы реально готовятся, ещё до экзамена в ГАИ.</span></div></li>
+        <li><div><b>Группы остаются в школе</b>Если отозвать доступ у преподавателя, его группы вместе с учениками и заданиями переходят директору.<span class="why">смена преподавателя не ломает обучение группы.</span></div></li>
+        <li><div><b>Директор тоже может вести группы</b>В небольшой школе директор пользуется и кабинетом преподавателя.<span class="why">не нужно отдельного человека, чтобы начать.</span></div></li>
+      </ul>
+    </div>
+    <div class="panel" aria-label="Пример: кабинет директора">
+      <h4>Автошкола «Пример»</h4>
+      <div class="sub">3 преподавателя, 5 групп</div>
+      <div class="rows" id="school"></div>
+      <div class="note">Пример, цифры условные</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band grn" id="start"><div class="wrap">
+  <div class="sig"><span class="lamp"></span>Зелёный: поехали</div>
+  <h2>Подключение занимает один день, обучение не прерывается.</h2>
+  <div class="steps">
+    <div><h3>Вы пишете нам</h3><p>Договариваемся о подключении, школа получает ссылку для директора.</p></div>
+    <div><h3>Директор приглашает преподавателей</h3><p>Каждому своя одноразовая ссылка. Один клик, и кабинет открыт.</p></div>
+    <div><h3>Преподаватели создают группы</h3><p>И отправляют ссылку ученикам в общий чат группы.</p></div>
+    <div><h3>Ученики занимаются</h3><p>С телефона в Telegram. Вы видите прогресс с первого дня.</p></div>
+  </div>
+  <h2 style="font-size:clamp(26px,3vw,36px)">Частые вопросы</h2>
+  <div class="faq">
+    <div><h3>Нужно что-то устанавливать?</h3><p>Нет. Бот работает в Telegram на любом телефоне и компьютере. Компьютерный класс не нужен.</p></div>
+    <div><h3>Билеты актуальные?</h3><p>40 экзаменационных билетов по 20 вопросов. Пояснения цитируют Правила дорожного движения ПМР, постановление № 126, в редакции от 02.02.2026. Найденные неточности в вопросах исправляются и описываются.</p></div>
+    <div><h3>Что видят преподаватель и директор?</h3><p>Ученик вступает в группу сам, после экрана, где написано, что увидит преподаватель. Преподаватель видит прогресс только своих учеников. Директор видит общие цифры по группам, без имён и ответов.</p></div>
+    <div><h3>А если ученик уйдёт из группы?</h3><p>Выйти можно в любой момент, его прогресс сохраняется. Преподаватель перестаёт его видеть.</p></div>
+    <div><h3>У ученика уже есть прогресс в боте?</h3><p>Он сохраняется. После вступления в группу преподаватель видит и то, что ученик решил раньше.</p></div>
+    <div><h3>Сколько стоит?</h3><p>Стоимость зависит от размера школы. Напишите нам, и мы предложим условия под вашу автошколу.</p></div>
+  </div>
+  <div class="final">
+    <div class="big" style="font-size:clamp(28px,3.6vw,44px);max-width:16em">Пусть ученики решают билеты не только на уроке.</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn js-contact" href="https://t.me/saysay9">Подключить автошколу</a><a class="btn ghost" href="https://t.me/g1bdd_bot">Попробовать бота</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Неофициальный учебный тренажёр. Не связан с ГАИ ПМР и государственными органами.</span>
+  <span>Бот: <a href="https://t.me/g1bdd_bot">@g1bdd_bot</a> · Подключение школы: <a href="https://t.me/saysay9">@saysay9</a></span>
+</div></footer>
+
+<script>
+{
+  // Где писать о подключении
+  const CONTACT = "https://t.me/saysay9";
+  for (const a of document.querySelectorAll(".js-contact")) a.href = CONTACT;
+
+  // Пример для макета ученика: 40 билетов, 0 — не решал, 1 — без ошибок, 2 — 1–2 ошибки, 3 — больше 2
+  const tix = [1,1,1,2,1,1,3,1,2,1,1,1,2,1,1,1,3,2,1,1,1,2,1,1,0,1,1,2,0,0,1,0,0,0,0,0,0,0,0,0];
+  document.getElementById("tix").innerHTML = tix.map((t, i) => `<span class="t${t}">${i + 1}</span>`).join("");
+
+  const meter = (label, value, pct, color) =>
+    `<div class="row">${label}<span class="num">${value}</span><div class="meter"><i style="width:${pct}%;background:${color}"></i></div></div>`;
+
+  const topics = [["Обгон и опережение", 71], ["Нерегулируемые перекрёстки", 64], ["Остановка и стоянка", 52], ["Дорожные знаки", 38]];
+  document.getElementById("topics").innerHTML = topics.map(([t, p]) =>
+    meter(t, `ошибаются ${p}%`, p, p >= 60 ? "var(--red)" : p >= 45 ? "var(--yel)" : "var(--grn)")).join("");
+
+  const school = [["Учеников в группах", 84, 84, 100], ["Занимались за 7 дней", 61, 61, 84], ["Сдали экзамен в боте", 29, 29, 84]];
+  document.getElementById("school").innerHTML = school.map(([t, v, n, of]) =>
+    meter(t, v, Math.round(100 * n / of), t.startsWith("Сдали") ? "var(--grn)" : t.startsWith("Занимались") ? "var(--yel)" : "var(--ink)")).join("");
+}
+</script>
+</body>
+</html>
