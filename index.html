@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>ПДД для автошкол</title>
 <meta name="description" content="Тренажёр билетов ПДД ПМР в Telegram для автошкол: ученики занимаются каждый день, преподаватель видит прогресс группы, директор видит всю школу.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,12 +13,12 @@
 /* VOICE  уверенный и простой, как дорожный знак: крупно, коротко, без украшений
    IDEA   страница — это светофор: красный (что мешает), жёлтый (как работает), зелёный (поехали)
    PICTURE телефон с настоящим вопросом из бота и пояснением по пункту ПДД рядом с буквами П Д Д
-   COLOUR белый, чёрный, красный #e22b25, жёлтый #ffc400, зелёный #1fa64f, как на логотипе
+   COLOUR всегда светлая страница: белый, чёрный, красный #e22b25, жёлтый #ffc400, зелёный #1fa64f, как на логотипе
    TYPE   Arial Black / Inter Tight 900 для заголовков, Inter для текста
    LAYOUT первый экран: буквы-светофор, заголовок и телефон; дальше три цветные полосы во всю ширину */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#555,#b4b4b4);--line:light-dark(#e6e6e6,#2c2c2c);--card:light-dark(#fff,#1c1c1c);--red:#e22b25;--redbg:light-dark(#d42a25,#8f1714);--yel:#ffc400;--yelbg:light-dark(#ffc400,#2a2205);--yelink:light-dark(#111,#ffe9a3);--grn:#1fa64f;--grnbg:light-dark(#18924a,#0b3a1d);--phone:#17181a;--chat:#232527}
+:root{color-scheme:light;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#555,#b4b4b4);--line:light-dark(#e6e6e6,#2c2c2c);--card:light-dark(#fff,#1c1c1c);--red:#e22b25;--redbg:light-dark(#d42a25,#8f1714);--yel:#ffc400;--yelbg:light-dark(#ffc400,#2a2205);--yelink:light-dark(#111,#ffe9a3);--grn:#1fa64f;--grnbg:light-dark(#18924a,#0b3a1d);--phone:#17181a;--chat:#232527}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
